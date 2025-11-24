@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>내 정보 - SafeWalk</title>
+
+    <!-- 폰트 & 아이콘 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <style>
+      #app-container::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url('/img/bg1.jpg') center/cover no-repeat;
+        filter: blur(6px) brightness(1.05) saturate(1.15);
+        transform: scale(1.03);
+        z-index: 0;
+      }
+      #app-container::after {
+        display: none !important;
+      }
+
+      .app-header {
+        background-color: transparent;
+        border-bottom: none;
+      }
+
+      .main-layout {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        color: #fff;
+      }
+
+      .profile-summary {
+        margin: 28px 24px 36px 24px;
+      }
+      .profile-name {
+        font-family: 'Vollkorn', serif;
+        font-size: 2rem;
+        font-weight: 900;
+        text-shadow: 0 2px 14px rgba(255, 255, 255, 0.55);
+      }
+      .profile-email {
+        margin-top: 6px;
+        opacity: 0.95;
+        font-size: 1.05rem;
+      }
+
+      .nav-item {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        color: #6c7480;
+        font-size: 0.82rem;
+      }
+      .nav-item i {
+        font-size: 1.35rem;
+        margin-bottom: 4px;
+        color: #6c7480;
+      }
+      .nav-item.active,
+      .nav-item.active i {
+        color: #1f2734;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="app-container">
+      <div class="main-layout">
+        <!-- 헤더 -->
+        <header class="app-header">
+          <a th:href="@{'/main'}" class="btn-icon"><i class="fa-solid fa-arrow-left" style="color: #fff"></i></a>
+          <h2 class="header-title" style="color: #fff">내 정보</h2>
+          <a th:href="@{'/edit-info'}" class="btn-icon"
+            ><i class="fa-solid fa-pen-to-square" style="color: #fff"></i
+          ></a>
+        </header>
+
+        <!-- 프로필 -->
+        <div class="profile-summary">
+          <strong class="profile-name" th:text="${userProfile.name}">김나현</strong>
+          <span class="profile-email" th:text="${userProfile.email}">abc@a.b.c</span>
+        </div>
+
+        <main class="outer" id="card-swiper">
+          <div class="card active">
+            <div class="details">
+              <div class="icon-placeholder">
+                <i class="fa-solid fa-user"></i>
+              </div>
+              <span class="label">이름</span>
+            </div>
+            <p class="value" th:text="${userProfile.name}"></p>
+          </div>
+
+          <div class="card">
+            <div class="details">
+              <div class="icon-placeholder">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <span class="label">이메일</span>
+            </div>
+            <p class="value" th:text="${userProfile.email}"></p>
+          </div>
+
+          <div class="card">
+            <div class="details">
+              <div class="icon-placeholder">
+                <i class="fa-solid fa-cake-candles"></i>
+              </div>
+              <span class="label">생년월일</span>
+            </div>
+            <p class="value" th:text="${userProfile.birthDay}"></p>
+          </div>
+
+          <div class="card">
+            <div class="details">
+              <div class="icon-placeholder">
+                <i class="fa-solid fa-house"></i>
+              </div>
+              <span class="label">주소</span>
+            </div>
+            <p class="value" th:text="${userProfile.address + ' ' + userProfile.addressDetail}"></p>
+          </div>
+
+          <div class="card">
+            <div class="details">
+              <div class="icon-placeholder">
+                <i class="fa-solid fa-droplet"></i>
+              </div>
+              <span class="label">혈액형</span>
+            </div>
+            <p class="value" th:text="${userProfile.bloodType + '형'}"></p>
+          </div>
+
+          <div class="card">
+            <div class="details">
+              <div class="icon-placeholder">
+                <i class="fa-solid fa-notes-medical"></i>
+              </div>
+              <span class="label">지병</span>
+            </div>
+            <p class="value" th:text="${userProfile.chronicIllness ?: '해당 없음'}"></p>
+          </div>
+
+          <div class="card">
+            <div class="details">
+              <div class="icon-placeholder">
+                <i class="fa-solid fa-pills"></i>
+              </div>
+              <span class="label">복용 약물</span>
+            </div>
+            <p class="value" th:text="${userProfile.medicine ?: '해당 없음'}"></p>
+          </div>
+
+          <div class="card">
+            <div class="details">
+              <div class="icon-placeholder">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <span class="label">기타 사항</span>
+            </div>
+            <p class="value" th:text="${userProfile.etc ?: '해당 없음'}"></p>
+          </div>
+        </main>
+
+        <!-- 하단 네비 -->
+        <nav class="bottom-nav three-tabs">
+          <a th:href="@{'/main'}" class="nav-item">
+            <i class="fa-solid fa-shield-halved"></i><span>홈 (카메라)</span>
+          </a>
+          <a th:href="@{'/my-info'}" class="nav-item active"> <i class="fa-solid fa-user"></i><span>내 정보</span> </a>
+          <a th:href="@{'/emergency-contacts'}" class="nav-item">
+            <i class="fas fa-address-book"></i><span>긴급 연락처</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <script src="/js/my-info.js"></script>
+  </body>
+</html>

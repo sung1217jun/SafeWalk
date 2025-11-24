@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>긴급 연락처 - SafeWalk</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@700;900&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+
+    <style>
+      #app-container {
+        background-image: url('/img/bg2.jpg');
+        background-size: cover;
+        position: relative;
+        z-index: 0;
+        display: flex; /* Flexbox layout for the whole container */
+        flex-direction: column;
+        height: 100vh; /* Full viewport height */
+      }
+      #app-container::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url('/img/bg2.jpg') center/cover no-repeat;
+        filter: blur(6px) brightness(1.05) saturate(1.15);
+        transform: scale(1.03);
+        z-index: -1;
+        pointer-events: none;
+      }
+      #app-container::after {
+        display: none !important;
+      }
+
+      .app-header {
+        background-color: transparent;
+        border-bottom: none;
+        flex-shrink: 0; /* Header should not shrink */
+      }
+
+      /* Override default app-content behavior */
+      .app-content {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden; /* Prevent this container from scrolling */
+        flex-grow: 1; /* Allow it to fill space */
+      }
+      
+      .emergency-top {
+        flex-shrink: 0; /* The 119 card should not shrink */
+        margin-top: -15px; /* Adjust as needed, moving it up by 15px */
+      }
+      
+      .contact-list-wrapper {
+        flex-grow: 1; /* This wrapper will take up the remaining space */
+        overflow-y: auto; /* And will scroll if its content overflows */
+        padding-bottom: 50px; /* Increased padding to avoid overlap with bottom nav bar */
+      }
+
+      /* Adjustments for desktop view */
+      @media (min-width: 480px) {
+        #app-container {
+          height: 740px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="app-container" class="emergency-contacts">
+      <header class="app-header">
+        <a th:href="@{/main}" class="btn-icon"><i class="fas fa-arrow-left"></i></a>
+        <h2 class="header-title">긴급 연락처</h2>
+        <a th:href="@{/edit-contacts}" class="btn-icon"><i class="fas fa-edit"></i></a>
+      </header>
+
+      <main class="app-content">
+        <!-- 상단 119 -->
+        <div class="emergency-top">
+          <div class="card emergency-119">
+            <div class="card-content">
+              <div class="card-name">🚨 119 (긴급)</div>
+              <div class="card-description">긴급 상황 시 119에 즉시 연결합니다.</div>
+              <a href="tel:119" class="card-button">
+                <div>긴급 전화</div>
+                <div class="card-button-call">
+                  <span class="iconify" data-icon="line-md:phone-call-loop"></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-list-wrapper">
+          <div class="contact-grid-container">
+            <div class="card">
+              <div class="card-name" th:text="${userProfile.pName}">👨 홍길동</div>
+              <div class="card-description">
+                <div class="relation" th:text="${userProfile.relation}">관계</div>
+                <div class="phone" th:text="${userProfile.pPhoneNumber}">010-0000-0000</div>
+              </div>
+              <a th:href="'tel:' + ${userProfile.pPhoneNumber}" class="card-button">
+                <div>전화</div>
+                <div class="card-button-call">
+                  <span class="iconify" data-icon="line-md:phone-call-loop"></span>
+                </div>
+              </a>
+            </div>
+
+            <div class="card" th:each="guardian : ${guardianInfos}">
+              <div class="card-name" th:text="${guardian.name}">👨 김철수</div>
+              <div class="card-description">
+                <div class="relation" th:text="${guardian.relation}">아버지</div>
+                <div class="phone" th:text="${guardian.phoneNumber}">010-1234-5678</div>
+              </div>
+              <a th:href="'tel:' + ${guardian.phoneNumber}" class="card-button">
+                <div>전화</div>
+                <div class="card-button-call">
+                  <span class="iconify" data-icon="line-md:phone-call-loop"></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <nav class="bottom-nav three-tabs">
+        <a th:href="@{/main}" class="nav-item"> <i class="fas fa-shield-alt"></i><span>홈 (카메라)</span> </a>
+        <a th:href="@{/my-info}" class="nav-item"> <i class="fas fa-user"></i><span>내 정보</span> </a>
+        <a th:href="@{/emergency-contacts}" class="nav-item active">
+          <i class="fas fa-address-book"></i><span>긴급 연락처</span>
+        </a>
+      </nav>
+    </div>
+  </body>
+</html>
